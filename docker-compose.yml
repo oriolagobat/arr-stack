@@ -48,6 +48,24 @@ services:
       - prowlarr
     networks: [media]
 
+  sonarr:
+    image: lscr.io/linuxserver/sonarr:latest
+    container_name: sonarr
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ${ROOT_DIR}/config/sonarr:/config
+      - ${ROOT_DIR}/data:/data
+    ports:
+      - "8989:8989"
+    restart: unless-stopped
+    depends_on:
+      - qbittorrent
+      - prowlarr
+    networks: [media]
+
   flaresolverr:
     image: flaresolverr/flaresolverr:latest
     container_name: flaresolverr
@@ -90,6 +108,7 @@ services:
     restart: unless-stopped
     depends_on:
       - radarr
+      - sonarr
     networks: [media]
 
 networks:
